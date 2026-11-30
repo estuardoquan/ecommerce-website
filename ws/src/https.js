@@ -1,33 +1,39 @@
 import { createServer } from 'https';
 import fs from 'fs';
 import path from 'path';
-import router from './router.js';
 
-async function getHttps(step = {}) {
-    let https = null;
-    let i = 10;
-    while (!https && i > 0) {
-        try {
-            https = {
-                cert: fs.readFileSync(step.crt),
-                key: fs.readFileSync(step.key),
-            };
-        } catch (err) {
-            await new Promise((resolve) => setTimeout(resolve, 1000));
-            console.log(err);
-            i--;
-        }
-    }
-    return https;
+export async function readCrtKeyFileSync(crt, key, attempts = 3) {
+	let https = null;
+
+	const delay = (t) => {
+		return new Promise((resolve) => setTimeout(resolve, t));
+	};
+
+	while (!https && attempts > 0) {
+		try {
+			https = {
+				cert: fs.readFileSync(crt),
+				key: fs.readFileSync(key),
+			};
+		} catch (err) {
+			await delay(5000);
+
+			console.log(err);
+		} finally {
+			i--;
+		}
+	}
+
+	return https;
 }
 
-export default (async () => {
-    const steppath = process.env.WS_CRT;
-    const step = {
-        crt: path.resolve(steppath, 'site.crt'),
-        key: path.resolve(steppath, 'site.key'),
-    };
-    const https = await getHttps(step);
+// export default async (router) => {
+// 	const path = process.env.WS_HTTPS_PATH ?? '/';
 
-    return createServer(https, router);
-})();
+// 	const crt = process.env.WS_HTTPS_CRT ?? 'site.crt';
+// 	const key = process.env.WS_HTTPS_KEY ?? 'site.key';
+
+// 	const https = await readCrtKeyFileSync(path.resolve(path, crt), path.resolve(path, key));
+
+// 	return createServer(https, router);
+// };

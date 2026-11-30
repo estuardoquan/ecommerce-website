@@ -25,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
         Vite::prefetch(concurrency: 3);
 
         Passport::authorizationView(
-            fn ($parameters) => Inertia::render('Auth/OAuth/Authorize', [
+            fn ($parameters) => Inertia::render('Auth/Authorize', [
                 'client' => $parameters['client']->only(['id', 'name']),
                 'scopes' => $parameters['scopes'],
                 'authToken' => $parameters['authToken'],

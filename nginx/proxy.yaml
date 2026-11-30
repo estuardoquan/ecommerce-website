@@ -8,7 +8,7 @@
           - 'client_max_body_size 0'
       locations:
           - type: proxy_pass
-            value: http://fcgi:6000
+            value: https://fcgi:6000
             include: /etc/nginx/includes/default.proxy.conf
       redirect: 80
 - server:

@@ -7395,12 +7395,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/estuardoquan/laravel-auth.git",
-                "reference": "4378020a738adca153ae28572d4dc59dbc1f9c56"
+                "reference": "39504e594fcd525141bb068f1fa6b0ed810916c2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/estuardoquan/laravel-auth/zipball/4378020a738adca153ae28572d4dc59dbc1f9c56",
-                "reference": "4378020a738adca153ae28572d4dc59dbc1f9c56",
+                "url": "https://api.github.com/repos/estuardoquan/laravel-auth/zipball/39504e594fcd525141bb068f1fa6b0ed810916c2",
+                "reference": "39504e594fcd525141bb068f1fa6b0ed810916c2",
                 "shasum": ""
             },
             "require": {
@@ -7450,7 +7450,7 @@
                 "issues": "https://github.com/estuardoquan/laravel-auth/issues",
                 "source": "https://github.com/estuardoquan/laravel-auth"
             },
-            "time": "2026-11-30T18:17:30+00:00"
+            "time": "2026-12-01T00:31:32+00:00"
         },
         {
             "name": "fakerphp/faker",
